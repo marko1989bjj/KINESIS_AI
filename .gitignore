@@ -1,0 +1,27 @@
+# Virtual environment
+.venv/
+venv/
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+
+# PyCharm
+.idea/
+
+# Environment variables
+.env
+
+# Scientific literature
+literature/
+
+# Dataset - pending license verification
+data/
+
+# Streamlit secrets
+.streamlit/secrets.toml
+
+# Operating system
+.DS_Store
+Thumbs.db

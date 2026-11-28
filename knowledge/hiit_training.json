@@ -1,0 +1,59 @@
+
+{
+  "title": "High-Intensity Interval Training",
+  "authors": ["Martin Buchheit", "Paul B. Laursen"],
+  "year": 2013,
+  "sources": [
+    {
+      "part": 1,
+      "title": "Cardiopulmonary Emphasis",
+      "doi": "10.1007/s40279-013-0029-x"
+    },
+    {
+      "part": 2,
+      "title": "Anaerobic Energy, Neuromuscular Load and Practical Applications",
+      "doi": "10.1007/s40279-013-0066-5"
+    }
+  ],
+  "target_population": "Moderately trained to elite athletes",
+  "training_goal": "Improve high-intensity performance",
+  "protocols": [
+    {
+      "name": "Long-interval HIIT",
+      "work_duration": "2-4 minutes",
+      "work_intensity": "At least 95% vVO2max",
+      "repetitions": "6-10 x 2 min, 5-8 x 3 min, or 4-6 x 4 min",
+      "recovery": "Up to 2 minutes passive recovery, or 4-5 minutes active recovery",
+      "primary_focus": "Cardiopulmonary stimulus and time near VO2max",
+      "source": "Part II, Table 1"
+    },
+    {
+      "name": "Short-interval HIIT",
+      "work_duration": "At least 15 seconds",
+      "work_intensity": "100-120% vVO2max",
+      "repetitions": "2-3 series of at least 8 minutes",
+      "recovery": "Less than 15 seconds passive recovery, or at least 15 seconds active recovery at no more than 60-70% vVO2max",
+      "primary_focus": "High aerobic stimulus with adjustable anaerobic contribution",
+      "source": "Part II, Table 1"
+    },
+    {
+      "name": "Sprint interval training",
+      "work_duration": "At least 20 seconds",
+      "work_intensity": "All-out",
+      "repetitions": "6-10",
+      "recovery": "At least 2 minutes passive recovery",
+      "primary_focus": "High anaerobic and neuromuscular demands",
+      "source": "Part II, Table 1"
+    }
+  ],
+  "interpretation_rules": [
+    "These protocols are literature-based examples, not individualized prescriptions.",
+    "Do not convert vVO2max percentages into HRR percentages.",
+    "Average session heart rate cannot determine the intensity of individual HIIT intervals.",
+    "Heart rate responds with a delay during short intervals.",
+    "Session RPE does not establish the athlete's individual training tolerance.",
+    "Do not recommend a specific protocol without considering training status, sport and exercise modality.",
+    "Do not prescribe recovery duration based on a single HRR1 measurement.",
+    "Do not invent weekly HIIT frequency or progression rates."
+  ]
+}

@@ -1,0 +1,36 @@
+
+{
+  "topic": "Post-exercise heart rate recovery",
+  "metric": "HRR1",
+  "unit": "bpm",
+  "definition": "Decrease in heart rate during the first 60 seconds after exercise cessation.",
+  "formula": "HR_end - HR_after_60s",
+  "physiological_interpretation": [
+    "Heart rate recovery reflects cardiac autonomic regulation, including parasympathetic reactivation and sympathetic withdrawal.",
+    "HRR may be associated with aerobic fitness and training status.",
+    "Several longitudinal studies observed improved HRR alongside improvements in training status."
+  ],
+  "measurement_requirements": [
+    "Measure heart rate at exercise cessation.",
+    "Measure heart rate after 60 seconds of recovery.",
+    "Standardize exercise type, intensity and duration.",
+    "Document recovery conditions and use comparable protocols for repeated measurements."
+  ],
+  "limitations": [
+    "HRR is influenced by age, environmental conditions, exercise intensity, exercise type and duration.",
+    "A single HRR1 measurement cannot establish complete physiological recovery.",
+    "HRR1 alone cannot determine the required recovery duration.",
+    "The reviewed evidence does not establish universal HRR1 thresholds for classifying recovery in athletes.",
+    "HRR should not independently be used to diagnose overreaching or overtraining."
+  ],
+  "source": {
+    "authors": "Daanen et al.",
+    "year": 2012,
+    "title": "A Systematic Review on Heart-Rate Recovery to Monitor Changes in Training Status in Athletes",
+    "journal": "International Journal of Sports Physiology and Performance",
+    "volume": 7,
+    "pages": "251-260",
+    "doi": "10.1123/ijspp.7.3.251",
+    "relevant_pdf_pages": [2, 7, 8, 9]
+  }
+}

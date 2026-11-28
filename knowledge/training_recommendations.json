@@ -1,0 +1,36 @@
+
+{
+  "topic": "Aerobic exercise prescription",
+  "population": "Apparently healthy adults",
+  "training_goal": "Improve aerobic endurance",
+  "recommendations": {
+    "moderate_intensity": {
+      "frequency_days_per_week_min": 5,
+      "duration_minutes_per_session": [30, 60],
+      "weekly_minutes_min": 150
+    },
+    "vigorous_intensity": {
+      "frequency_days_per_week_min": 3,
+      "duration_minutes_per_session": [20, 60],
+      "weekly_minutes_min": 75
+    },
+    "progression": {
+      "principle": "Gradually increase exercise volume by adjusting duration, frequency and/or intensity.",
+      "individualization": "Consider habitual activity, fitness, health status, exercise response and individual goals."
+    }
+  },
+  "limitations": [
+    "These are general recommendations, not individualized prescriptions.",
+    "A single training session cannot establish weekly training volume.",
+    "Competitive athletes may require more advanced training prescriptions."
+  ],
+  "source": {
+    "authors": "Garber et al.",
+    "year": 2011,
+    "title": "Quantity and Quality of Exercise for Developing and Maintaining Cardiorespiratory, Musculoskeletal, and Neuromotor Fitness in Apparently Healthy Adults",
+    "journal": "Medicine & Science in Sports & Exercise",
+    "doi": "10.1249/MSS.0b013e318213fefb",
+    "pages": "1334-1359",
+    "reference": "Table 2, PDF page 3"
+  }
+}

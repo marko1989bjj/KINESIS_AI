@@ -1,0 +1,65 @@
+
+{
+  "topic": "Exercise intensity classification",
+  "metric": "%HRR",
+  "definition": "Percentage of heart rate reserve",
+  "formula": "((HR_exercise - HR_rest) / (HR_max - HR_rest)) * 100",
+  "classifications": {
+    "ACSM": [
+      {
+        "name": "Below light",
+        "min": 0,
+        "max": 30
+      },
+      {
+        "name": "Light",
+        "min": 30,
+        "max": 40
+      },
+      {
+        "name": "Moderate",
+        "min": 40,
+        "max": 60
+      },
+      {
+        "name": "Vigorous",
+        "min": 60,
+        "max": 90
+      },
+      {
+        "name": "Near-maximal to maximal",
+        "min": 90,
+        "max": 100
+      }
+    ],
+    "EAPC_ESC": [
+      {
+        "name": "Low",
+        "min": 0,
+        "max": 40
+      },
+      {
+        "name": "Moderate",
+        "min": 40,
+        "max": 70
+      },
+      {
+        "name": "High",
+        "min": 70,
+        "max": 85
+      },
+      {
+        "name": "Very high",
+        "min": 85,
+        "max": 100
+      }
+    ]
+  },
+  "source": {
+    "title": "Optimizing Outcomes in Cardiac Rehabilitation: The Importance of Exercise Intensity",
+    "authors": "Taylor, Bonikowske & Olson",
+    "year": 2021,
+    "page": 4,
+    "doi": "10.3389/fcvm.2021.734278"
+  }
+}

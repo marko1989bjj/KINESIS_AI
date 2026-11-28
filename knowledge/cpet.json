@@ -1,0 +1,29 @@
+
+{
+  "topic": "Cardiopulmonary Exercise Testing",
+  "abbreviation": "CPET",
+  "parameters": {
+    "VO2peak": {
+      "name": "Peak oxygen uptake",
+      "definition": "The highest oxygen uptake achieved at exercise termination.",
+      "clinical_relevance": "Used to assess achieved exercise capacity during CPET."
+    },
+    "VO2max": {
+      "name": "Maximal oxygen uptake",
+      "definition": "The maximum attainable oxygen uptake during exercise.",
+      "clinical_relevance": "Particularly relevant in sports medicine."
+    }
+  },
+  "interpretation": {
+    "key_point": "VO2peak represents achieved exercise performance, while VO2max represents maximal attainable exercise capacity.",
+    "limitation": "A measured VO2peak value should not automatically be treated as a confirmed VO2max."
+  },
+  "source": {
+    "title": "Practical guide to cardiopulmonary exercise testing in adults",
+    "authors": "Glaab & Taube",
+    "year": 2022,
+    "journal": "Respiratory Research",
+    "page": 5,
+    "doi": "10.1186/s12931-021-01895-6"
+  }
+}
