@@ -56,7 +56,7 @@ calculations or machine learning predictions.
 These tasks are handled by Python.
 
 ## Project Structure
-
+```text
 KINESIS_AI/
 ├── app.py
 ├── ai_engine.py
@@ -75,7 +75,7 @@ KINESIS_AI/
 ├── requirements.txt
 ├── .gitignore
 └── README.md
-
+```
 The data directory is stored locally and is not included
 in the GitHub repository.
 
