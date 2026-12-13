@@ -1,4 +1,3 @@
-
 from pathlib import Path
 
 import numpy as np
@@ -6,17 +5,10 @@ import pandas as pd
 
 from sklearn.ensemble import RandomForestRegressor
 from sklearn.model_selection import GroupKFold
-from sklearn.metrics import (
-    mean_absolute_error,
-    mean_squared_error,
-    r2_score
-)
+from sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score
 
 
-# ==================================================
-# 1. UCITAVANJE PODATAKA
-# ==================================================
-
+# Ucitavanje podataka
 BASE_DIR = Path(__file__).resolve().parent
 DATA_PATH = BASE_DIR / "data" / "processed" / "readiness_ml.csv"
 
@@ -38,23 +30,15 @@ X = df[features]
 y = df[target]
 groups = df["athlete_id"]
 
-print("\n--- PODACI ---")
 print(f"Ukupno primjera: {len(df)}")
 print(f"Ukupno sportasa: {groups.nunique()}")
 
 
-# ==================================================
-# 2. GROUP KFOLD VALIDACIJA
-# ==================================================
-
+# Grupna unakrsna validacija
 cv = GroupKFold(n_splits=5)
-
 results = []
 
-for fold, (train_idx, test_idx) in enumerate(
-    cv.split(X, y, groups),
-    start=1
-):
+for fold, (train_idx, test_idx) in enumerate(cv.split(X, y, groups), start=1):
     X_train = X.iloc[train_idx]
     X_test = X.iloc[test_idx]
 
@@ -66,22 +50,12 @@ for fold, (train_idx, test_idx) in enumerate(
 
     assert train_athletes.isdisjoint(test_athletes)
 
-    # Baseline: sutrasnja spremnost = danasnja
+    # Baseline
     baseline_predictions = X_test["readiness"].to_numpy()
 
-    baseline_mae = mean_absolute_error(
-        y_test,
-        baseline_predictions
-    )
-
-    baseline_rmse = np.sqrt(
-        mean_squared_error(y_test, baseline_predictions)
-    )
-
-    baseline_r2 = r2_score(
-        y_test,
-        baseline_predictions
-    )
+    baseline_mae = mean_absolute_error(y_test, baseline_predictions)
+    baseline_rmse = np.sqrt(mean_squared_error(y_test, baseline_predictions))
+    baseline_r2 = r2_score(y_test, baseline_predictions)
 
     # Random Forest
     model = RandomForestRegressor(
@@ -93,26 +67,13 @@ for fold, (train_idx, test_idx) in enumerate(
     )
 
     model.fit(X_train, y_train)
-
     predictions = model.predict(X_test)
 
-    model_mae = mean_absolute_error(
-        y_test,
-        predictions
-    )
+    model_mae = mean_absolute_error(y_test, predictions)
+    model_rmse = np.sqrt(mean_squared_error(y_test, predictions))
+    model_r2 = r2_score(y_test, predictions)
 
-    model_rmse = np.sqrt(
-        mean_squared_error(y_test, predictions)
-    )
-
-    model_r2 = r2_score(
-        y_test,
-        predictions
-    )
-
-    improvement = (
-        (baseline_mae - model_mae) / baseline_mae
-    ) * 100
+    improvement = (baseline_mae - model_mae) / baseline_mae * 100
 
     results.append({
         "Fold": fold,
@@ -127,7 +88,7 @@ for fold, (train_idx, test_idx) in enumerate(
         "Poboljsanje %": improvement
     })
 
-    print(f"\n--- FOLD {fold} ---")
+    print(f"\nFold {fold}")
     print(f"Test sportasa: {len(test_athletes)}")
     print(f"Test primjera: {len(test_idx)}")
     print(f"Baseline MAE: {baseline_mae:.4f}")
@@ -136,13 +97,10 @@ for fold, (train_idx, test_idx) in enumerate(
     print(f"Poboljsanje: {improvement:.2f} %")
 
 
-# ==================================================
-# 3. UKUPNI REZULTATI
-# ==================================================
-
+# Rezultati validacije
 results_df = pd.DataFrame(results)
 
-print("\n--- REZULTATI SVIH 5 PODJELA ---")
+print("\nRezultati svih podjela:")
 print(results_df.round(4).to_string(index=False))
 
 metrics = [
@@ -155,24 +113,17 @@ metrics = [
     "Poboljsanje %"
 ]
 
-print("\n--- PROSJECNI REZULTATI ---")
+print("\nProsjecni rezultati:")
 print(results_df[metrics].mean().round(4).to_string())
 
-print("\n--- STANDARDNA DEVIJACIJA ---")
+print("\nStandardna devijacija:")
 print(results_df[metrics].std().round(4).to_string())
 
 
-# ==================================================
-# 4. PROVJERA STABILNOSTI
-# ==================================================
+# Usporedba s baseline modelom
+wins = (results_df["RF MAE"] < results_df["Baseline MAE"]).sum()
 
-wins = (
-    results_df["RF MAE"] <
-    results_df["Baseline MAE"]
-).sum()
-
-print("\n--- ZAKLJUCAK ---")
-print(f"Random Forest bolji od baseline: {wins}/5 podjela")
+print(f"\nRandom Forest bolji od baseline: {wins}/5 podjela")
 
 if wins == 5:
     print("Random Forest ima manju MAE pogresku u svih 5 podjela.")
@@ -180,5 +131,3 @@ elif wins >= 3:
     print("Random Forest ima manju MAE pogresku u vecini podjela.")
 else:
     print("Random Forest nema stabilnu prednost nad baseline modelom.")
-
-print("\nUnakrsna validacija zavrsena.")

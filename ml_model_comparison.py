@@ -1,29 +1,17 @@
-
 from pathlib import Path
 
 import numpy as np
 import pandas as pd
 
-from sklearn.ensemble import (
-    RandomForestRegressor,
-    ExtraTreesRegressor,
-    HistGradientBoostingRegressor
-)
+from sklearn.ensemble import RandomForestRegressor, ExtraTreesRegressor, HistGradientBoostingRegressor
 from sklearn.linear_model import Ridge
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 from sklearn.model_selection import GroupKFold
-from sklearn.metrics import (
-    mean_absolute_error,
-    mean_squared_error,
-    r2_score
-)
+from sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score
 
 
-# ================================================
-# 1. UCITAVANJE PODATAKA
-# ================================================
-
+# Ucitavanje podataka
 BASE_DIR = Path(__file__).resolve().parent
 DATA_PATH = BASE_DIR / "data" / "processed" / "readiness_ml.csv"
 
@@ -45,16 +33,12 @@ X = df[features]
 y = df[target]
 groups = df["athlete_id"]
 
-print("\n--- PODACI ---")
 print(f"Ukupno primjera: {len(df)}")
 print(f"Broj sportasa: {groups.nunique()}")
 print(f"Broj znacajki: {len(features)}")
 
 
-# ================================================
-# 2. DEFINICIJA MODELA
-# ================================================
-
+# Definicija modela
 def create_models():
     return {
         "Random Forest": RandomForestRegressor(
@@ -64,7 +48,6 @@ def create_models():
             random_state=42,
             n_jobs=-1
         ),
-
         "Extra Trees": ExtraTreesRegressor(
             n_estimators=200,
             max_depth=10,
@@ -72,7 +55,6 @@ def create_models():
             random_state=42,
             n_jobs=-1
         ),
-
         "HistGradientBoosting": HistGradientBoostingRegressor(
             max_iter=200,
             max_leaf_nodes=15,
@@ -80,7 +62,6 @@ def create_models():
             l2_regularization=1.0,
             random_state=42
         ),
-
         "Ridge Regression": make_pipeline(
             StandardScaler(),
             Ridge(alpha=10.0)
@@ -88,18 +69,11 @@ def create_models():
     }
 
 
-# ================================================
-# 3. GROUP KFOLD VALIDACIJA
-# ================================================
-
+# Grupna unakrsna validacija
 cv = GroupKFold(n_splits=5)
-
 results = []
 
-for fold, (train_idx, test_idx) in enumerate(
-    cv.split(X, y, groups),
-    start=1
-):
+for fold, (train_idx, test_idx) in enumerate(cv.split(X, y, groups), start=1):
     X_train = X.iloc[train_idx]
     X_test = X.iloc[test_idx]
 
@@ -111,26 +85,24 @@ for fold, (train_idx, test_idx) in enumerate(
 
     assert train_athletes.isdisjoint(test_athletes)
 
-    print(f"\n--- FOLD {fold} ---")
+    print(f"\nFold {fold}")
     print(f"Trening sportasa: {len(train_athletes)}")
     print(f"Test sportasa: {len(test_athletes)}")
 
-    # Baseline: sutra = danas
+    # Baseline: sutrasnja spremnost jednaka je danasnjoj
     predictions = {
         "Baseline": X_test["readiness"].to_numpy()
     }
 
-    # Novi model za svaku podjelu
-    for name, model in create_models().items():
+    models = create_models()
+
+    for name, model in models.items():
         model.fit(X_train, y_train)
         predictions[name] = model.predict(X_test)
 
     for name, y_pred in predictions.items():
-
         mae = mean_absolute_error(y_test, y_pred)
-        rmse = np.sqrt(
-            mean_squared_error(y_test, y_pred)
-        )
+        rmse = np.sqrt(mean_squared_error(y_test, y_pred))
         r2 = r2_score(y_test, y_pred)
 
         results.append({
@@ -141,75 +113,45 @@ for fold, (train_idx, test_idx) in enumerate(
             "R2": r2
         })
 
-        print(
-            f"{name:22s} "
-            f"MAE: {mae:.4f} | "
-            f"RMSE: {rmse:.4f} | "
-            f"R2: {r2:.4f}"
-        )
+        print(f"{name}: MAE={mae:.4f}, RMSE={rmse:.4f}, R2={r2:.4f}")
 
 
-# ================================================
-# 4. REZULTATI SVIH PODJELA
-# ================================================
-
+# Prosjecni rezultati i standardna devijacija
 results_df = pd.DataFrame(results)
 
-summary = results_df.groupby("Model")[
-    ["MAE", "RMSE", "R2"]
-].agg(["mean", "std"])
+summary = results_df.groupby("Model")[["MAE", "RMSE", "R2"]].agg(["mean", "std"])
 
-print("\n--- PROSJECNI REZULTATI ---")
+print("\nProsjecni rezultati:")
 print(summary.round(4).to_string())
 
 
-# ================================================
-# 5. RANGIRANJE MODELA
-# ================================================
+# Rangiranje modela prema MAE
+ranking = results_df.groupby("Model")[["MAE", "RMSE", "R2"]].mean()
+ranking = ranking.sort_values("MAE")
 
-ranking = (
-    results_df
-    .groupby("Model")[["MAE", "RMSE", "R2"]]
-    .mean()
-    .sort_values("MAE")
-)
-
-print("\n--- RANGIRANJE PREMA MAE ---")
+print("\nRangiranje modela:")
 print(ranking.round(4).to_string())
 
 
-# ================================================
-# 6. POBJEDE NAD BASELINE MODELOM
-# ================================================
-
+# Usporedba s baseline modelom
 mae_table = results_df.pivot(
     index="Fold",
     columns="Model",
     values="MAE"
 )
 
-print("\n--- POBJEDE NAD BASELINE ---")
+print("\nPobjede nad baseline modelom:")
 
-for name in create_models():
-    wins = (
-        mae_table[name] < mae_table["Baseline"]
-    ).sum()
-
+for name in models:
+    wins = (mae_table[name] < mae_table["Baseline"]).sum()
     print(f"{name}: {wins}/5 podjela")
 
 
-# ================================================
-# 7. SPREMANJE REZULTATA
-# ================================================
-
+# Spremanje rezultata
 output_dir = BASE_DIR / "data" / "processed"
 output_dir.mkdir(parents=True, exist_ok=True)
 
 results_path = output_dir / "model_comparison_results.csv"
-
 results_df.to_csv(results_path, index=False)
 
-print("\n--- SPREMANJE ---")
-print(f"Rezultati spremljeni: {results_path}")
-
-print("\nUsporedba modela zavrsena.")
+print(f"\nRezultati spremljeni: {results_path}")
